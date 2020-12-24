@@ -15,7 +15,7 @@ has_many games
 | name           | string    | not null, indexed, unique |
 | account_id     | uuid      | not null,                 |
 
-## `character`
+## `inventory`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
@@ -29,7 +29,7 @@ has_many games
 | name           | string    | not null, indexed, unique |
 | communal_fund  | boolean   | not null, default: false  |
 | sell_ratio     | float     | not null, default: 0.5    |
-| gm_id          | uuid      | not null, foreign_key     |
+| gm_id          | uuid      | not null, foreign_key: account_id     |
 
 has_many items
 
@@ -49,14 +49,12 @@ has_many items
 
 Note: How much of Nethys' data do we want to save?
 
-## `campaign_item`
+## `inventory_item`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
-| game_id        | string    | not null, indexed, unique |
+| inventory_id   | string    | not null, indexed, unique |
 | item_id        | uuid      | not null,                 |
-| character_id   | boolean   |                           |
-| visible        | boolean   | not null, default: false  |
 
 ## `wishlist_item`
 | column name    | data type | details                   |
