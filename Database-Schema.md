@@ -5,8 +5,8 @@
 | id             | uuid      | not null, primary key     |
 | session_token  | string    | not null, indexed, unique |
 
-*has_many characters
-*has_many games
+has_many characters
+has_many games
 
 ## `profile`
 | column name    | data type | details                   |
@@ -30,6 +30,8 @@
 | communal_fund  | boolean   | not null, default: false  |
 | sell_ratio     | float     | not null, default: 0.5    |
 | gm_id          | uuid      | not null, foreign_key     |
+
+has_many items
 
 ## `campaign_characters`
 | column name    | data type | details                   |
