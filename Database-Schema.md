@@ -21,10 +21,10 @@ has_many games
 | id             | uuid      | not null, primary key     |
 | name           | string    | not null, indexed, unique |
 | account_id     | uuid      | not null,                 |
+| campaign_id    | uuid      | not null,                 |
 | party_loot*    | boolean   | not null, default: false  |
 | currency       | integer   |                           |               
-
-Datebase constraint only one for each campaign
+*DB constraint only one for each campaign
 
 ## `campaign`
 | column name    | data type | details                   |
@@ -39,20 +39,18 @@ Datebase constraint only one for each campaign
 has_many items
 has_many inventories
 
-## `campaign_characters`
+## `custom_item_transaction`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
-| game_id        | string    | not null, indexed, unique |
-| character_id   | uuid      | not null,                 |
+| name    | string    | not null, indexed, unique |
+| notes      | text   | not null,                 |
+| currency_credit   | integer    | not null, indexed, unique |
+| item_quantity   | integer    | not null, indexed, unique |
 
-## `nethys_item`
-| column name    | data type | details                   |
-|----------------|-----------|---------------------------|
-| id             | uuid      | not null, primary key     |
-| nethys_type    | string    | not null, indexed, unique |
-| nethys_id      | integer   | not null,                 |
-| inventory_id   | string    | not null, indexed, unique |
+## `custom_item_movement`
+## `custom_item_transaction`
+## `currency_movement`
 
 Note: How much of Nethys' data do we want to save?
 
@@ -66,17 +64,9 @@ Note: How much of Nethys' data do we want to save?
 | desc           | integer   |                           |
 | inventory_id   | string    | not null, indexed, unique |
 
-## `wishlist_item`
-| column name    | data type | details                   |
-|----------------|-----------|---------------------------|
-| id             | uuid      | not null, primary key     |
-| item_id        | uuid      | not null,                 |
-| character_id   | uuid      | not null,                 |
-
 ## `transaction`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
 | item_id        | uuid      | not null,                 |
 | character_id   | uuid      | not null,                 |
-
