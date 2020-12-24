@@ -56,6 +56,7 @@ Note: How much of Nethys' data do we want to save?
 | game_id        | string    | not null, indexed, unique |
 | item_id        | uuid      | not null,                 |
 | character_id   | boolean   |                           |
+| visible        | boolean   | not null, default: false  |
 
 ## `wishlist_item`
 | column name    | data type | details                   |
