@@ -21,6 +21,9 @@ has_many games
 | id             | uuid      | not null, primary key     |
 | name           | string    | not null, indexed, unique |
 | account_id     | uuid      | not null,                 |
+| party_loot*    | boolean   | not null, default: false  |
+
+Datebase constraint only one for each campaign
 
 ## `campaign`
 | column name    | data type | details                   |
@@ -32,6 +35,7 @@ has_many games
 | gm_id          | uuid      | not null, foreign_key: account_id     |
 
 has_many items
+has_many inventories
 
 ## `campaign_characters`
 | column name    | data type | details                   |
@@ -54,7 +58,7 @@ Note: How much of Nethys' data do we want to save?
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
 | inventory_id   | string    | not null, indexed, unique |
-| item_id        | uuid      | not null,                 |
+| item_id        | uuid      | not null, indexed, unique |
 
 ## `wishlist_item`
 | column name    | data type | details                   |
