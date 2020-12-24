@@ -49,7 +49,7 @@ has_many items
 
 Note: How much of Nethys' data do we want to save?
 
-## campaign_item
+## `campaign_item`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
@@ -57,7 +57,7 @@ Note: How much of Nethys' data do we want to save?
 | item_id        | uuid      | not null,                 |
 | character_id   | boolean   |                           |
 
-## wishlist_item
+## `wishlist_item`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | id             | uuid      | not null, primary key     |
